@@ -3,6 +3,7 @@
     "nereo": {
       "type": "http",
       "url": "https://www.nereo.io/mcp",
+      "oauth_resource": "https://www.nereo.io/mcp",
       "tool_timeout_sec": 300
     }
   }

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Nereo"
+  short_description: "Generate images, videos, audio and edits with Nereo"
+  default_prompt: "Use $nereo to discover models, quote credit costs, and generate or edit images, videos and audio."
+policy:
+  allow_implicit_invocation: true
