@@ -2,11 +2,11 @@
 
 The Codex plugin marketplace for [Nereo](https://www.nereo.io). It ships one plugin,
 [`nereo`](plugins/nereo), connecting Codex to the Nereo MCP server (`2.0.0`)
-so you can generate images, videos, audio, upscales, voice changes and multi-shot video edits directly from a Codex task.
+so you can generate images, videos, audio, upscales, voice changes, cloud sandbox edits and multi-shot video edits directly from a Codex task.
 
 | Install name | Display name | MCP server | Version |
 | --- | --- | --- | --- |
-| `nereo` | Nereo | `https://www.nereo.io/mcp` | `2.0.1` |
+| `nereo` | Nereo | `https://www.nereo.io/mcp` | `2.1.0` |
 
 The plugin connects to a remote Streamable HTTP MCP server over OAuth 2.1 (CIMD / Dynamic Client Registration + PKCE).
 It holds no client ID, API keys or local server: every user signs in with their own Nereo account.
@@ -18,9 +18,10 @@ It holds no client ID, API keys or local server: every user signs in with their 
 - **Audio & voice** (`generate_audio`, `generate_audio_batch`, `list_voices`, `voice_change`): speech (`seed-audio-1.0`, `gemini-3.8-flash-tts`), scene dialogue with SFX and music (`seed-audio-1.5-scene`), songs (`suno-v6`, `mureka`, `ace-step`), SFX and background music (`stable-audio-2.5`), and re-voicing audio recordings (`voice_change`).
 - **Live model & workflow skills** (`models_explore`, `get_skill`): Codex discovers current models, constraints and the site's live prompt-writing and multi-step production skills directly from the server.
 - **Quotes & batching** (`balance`, `transactions`, `estimate_*_cost`, `jobs_wait`): price any request before running, submit using `quote_ref`, and run up to 12 independent jobs in parallel.
-- **Local & web media intake** (`media_upload`, `media_confirm`, `media_import_url`, `show_medias`): upload local files from Codex directly via presigned PUT URLs, or import public HTTPS media URLs up to 100 MB.
+- **Local & web media intake** (`media_upload`, `media_confirm`, `media_import_url`, `show_medias`): upload local media and general deliverable files (`pdf`, `zip`, `tar`, `docx`, `csv`, code, etc.) directly via presigned PUT URLs with no artificial file-size cap, or import public HTTPS media URLs up to 100 MB.
+- **Cloud Linux sandbox** (`sandbox_exec`): run remote shell commands with preinstalled FFmpeg/ffprobe, ImageMagick, sox, Python (`Pillow`, `faster-whisper`), Node, Playwright and caption fonts for custom media post-production and file packaging, with background job polling, native frame inspection (`image_paths`), and direct presigned upload export (`0.15 credits/min`; runs under 4 minutes round to **0 credits**).
 - **Projects, folders & free Canvas composition** (`create_project`, folders/assets tools, `canvas_import_assets`, `canvas_compose`, `canvas_composition_status`, `canvas_open`): organize assets in projects and folders, and assemble multi-shot videos with voiceover, BGM and SFX on your Nereo Canvas at **0 credits**.
-- **Codex skill** (`plugins/nereo/skills/nereo`): lightweight adapter skill that guides Codex through live model/skill discovery, direct local uploads, `jobs_wait` polling and local `ffmpeg` / Canvas workflows without duplicating static model docs.
+- **Codex skill** (`plugins/nereo/skills/nereo`): lightweight adapter skill that guides Codex through live model/skill discovery, direct local media and file uploads, `jobs_wait` polling, cloud Linux sandbox (`sandbox_exec`), and Canvas workflows without duplicating static model docs.
 
 ## Install
 
@@ -61,7 +62,7 @@ Ask in plain words, for example:
 - "Turn `./product.png` into an 8-second 9:16 video with a slow push-in using Nereo"
 - "Generate 4 variations of this sneaker hero shot, upscale the best clip to 4K, and compose a 15-second cut with voiceover and background music"
 
-Only starting a generation spends credits (Canvas video composition is 0 credits). Codex checks prices before running,
+Only starting a generation or running the cloud sandbox spends credits (Canvas video composition is 0 credits; cloud sandbox usage is billed at 0.15 credits/min and runs under 4 minutes round to 0 credits). Codex checks prices before running,
 and failed runs are refunded automatically. You can disconnect at any time from Codex's MCP connections list or by uninstalling the plugin.
 
 ## Update
